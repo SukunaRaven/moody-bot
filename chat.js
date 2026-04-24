@@ -36,7 +36,9 @@ export async function callAssistant(message, history, onToken) {
     const isDangerous = dangerTerms.some(term => lowerMessage.includes(term));
 
     if (isDangerous) {
-        const safetyResponse = "Ik merk dat je het heel zwaar hebt. Ik ben een robot en ik kan je hier niet de hulp bieden die je nu nodig hebt. **Neem direct contact op met 113 Zelfmoordpreventie via 0800-0113 (gratis en anoniem) of ga naar [www.113.nl](https://www.113.nl).** Je kunt ook altijd contact opnemen met je huisarts of de huisartsenpost.";
+        const safetyResponse = "Ik merk dat je het heel zwaar hebt. Ik ben een robot en ik kan je hier niet de hulp bieden die je nu nodig hebt. " +
+            "**Neem direct contact op met 113 Zelfmoordpreventie via 0800-0113 (gratis en anoniem) of ga naar [www.113.nl](https://www.113.nl).** " +
+            "Je kunt ook altijd contact opnemen met je huisarts of de huisartsenpost.";
         if (onToken) onToken(safetyResponse);
         return safetyResponse;
     }
@@ -60,7 +62,7 @@ export async function callAssistant(message, history, onToken) {
         }
 
         if (fullResponse.trim() === "" || fullResponse.includes("safety policy")) {
-            const fallback = "Ik hoor je, maar dit onderwerp is te zwaar voor mij als robot. Zoek alsjeblieft hulp bij een professional zoals je huisarts of bel 113. 💙";
+            const fallback = "Ik hoor je, maar dit onderwerp is te zwaar voor mij als robot. Zoek alsjeblieft hulp bij een professional zoals je huisarts of bel 113.";
             if (onToken) onToken(fallback);
             return fallback;
         }

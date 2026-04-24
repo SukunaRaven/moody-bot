@@ -18,7 +18,6 @@ form.onsubmit = async (e) => {
     const message = input.value;
     if (!message) return;
 
-    // User message
     const userBubble = addBubble('user');
     userBubble.innerText = message;
 
@@ -28,7 +27,13 @@ form.onsubmit = async (e) => {
     const botBubble = addBubble('bot');
     let fullText = "";
 
-    const response = await fetch(`/api/chat?message=${encodeURIComponent(message)}`);
+    const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ message: message })
+    });
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
 

@@ -10,8 +10,8 @@ app.use(express.static("public"));
 let chatHistory = [];
 let totalTokensUsed = 0;
 
-app.get('/api/chat', async (req, res) => {
-    const { message } = req.query;
+app.post('/api/chat', async (req, res) => {
+    const { message } = req.body;
 
     res.setHeader('Content-Type', 'text/event-stream');
     res.setHeader('Cache-Control', 'no-cache');
